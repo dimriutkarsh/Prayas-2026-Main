@@ -576,7 +576,7 @@
                 <!-- Citizen/User Form -->
                 <div id="panel-user">
                     <h2 class="form-heading">Citizen Login</h2>
-                    <form onsubmit="event.preventDefault(); window.location.href='https://eloquent-salmiakki-325704.netlify.app/';">
+                    <form onsubmit="event.preventDefault(); window.location.href='https://eloquent-salmiakki-325704.netlify.app/?login='+encodeURIComponent(location.origin+location.pathname);">
                         <div class="form-group">
                             <label>User ID</label>
                             <input type="text" class="input-field" placeholder="Enter e-mail or mobile number" required>
@@ -612,6 +612,7 @@
                         <button type="submit" class="btn-submit">Sign In</button>
                     </form>
                     
+                    <button type="button" class="btn-alt" onclick="document.getElementById('registration').showModal()">New citizen? Create an account</button>
                     <button class="btn-alt" onclick="alert('DigiLocker integration would open here.')">
                         <i class="fab fa-google"></i> DigiLocker · Meri Pehchaan
                     </button>
@@ -620,7 +621,7 @@
                 <!-- Admin Form -->
                 <div id="panel-admin" style="display: none;">
                     <h2 class="form-heading">Admin Login</h2>
-                    <form onsubmit="event.preventDefault(); window.location.href='https://transcendent-centaur-d151a6.netlify.app/';">
+                    <form onsubmit="event.preventDefault(); window.location.href='https://transcendent-centaur-d151a6.netlify.app/?login='+encodeURIComponent(location.origin+location.pathname);">
                         <div class="form-group">
                             <label>Admin ID</label>
                             <input type="text" class="input-field" placeholder="Enter admin email" required>
@@ -784,5 +785,19 @@
             startSlider();
         });
     </script>
+<dialog id="registration" aria-labelledby="signupTitle" style="margin:auto;padding:26px;border:0;border-radius:16px;width:min(420px,94vw);color:#153652">
+<form id="signup">
+<h2 class="form-heading" id="signupTitle">Create a citizen account</h2>
+<label>Email address<input type="email" autocomplete="email" class="input-field" required></label>
+<label>Password (12 or more characters)<input type="password" autocomplete="new-password" class="input-field" minlength="12" required></label>
+<label>Confirm password<input type="password" autocomplete="new-password" class="input-field" required></label>
+<p style="margin:16px 0;font-size:14px">This Smart Assist prototype uses Supabase to store your account email and sign-in activity. Use a unique password. Do not enter your government portal password.</p>
+<label><input type="checkbox" required> I agree to this use of my account information.</label>
+<p role="status" style="margin:14px 0"></p>
+<button type="submit" class="btn-submit">Create account</button>
+<button type="button" class="btn-alt" onclick="this.closest('dialog').close()">Back to sign in</button>
+</form>
+</dialog>
+<script src="./signup.js"></script>
 </body>
 </html>
