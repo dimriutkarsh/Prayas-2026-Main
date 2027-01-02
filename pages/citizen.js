@@ -22,7 +22,17 @@ citizen.onsubmit = async event => {
     const result = await response.json();
     if(challenge && result.verified===true){
       citizen.reset();
-      location.replace('https://eloquent-salmiakki-325704.netlify.app/?login='+encodeURIComponent(location.origin+location.pathname));
+      if(!result.ticket) throw Error();
+      const handoff=document.createElement('form');
+      handoff.method='post';
+      handoff.action='https://apuni-sarkar-smart-assist-backend.onrender.com/citizen-entry';
+      const ticket=document.createElement('input');
+      ticket.type='hidden';
+      ticket.name='ticket';
+      ticket.value=result.ticket;
+      handoff.append(ticket);
+      document.body.append(handoff);
+      handoff.submit();
       return;
     }
     if(!result.challenge) throw Error();
