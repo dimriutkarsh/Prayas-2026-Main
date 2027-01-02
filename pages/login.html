@@ -576,41 +576,18 @@
                 <!-- Citizen/User Form -->
                 <div id="panel-user">
                     <h2 class="form-heading">Citizen Login</h2>
-                    <form onsubmit="event.preventDefault(); window.location.href='https://eloquent-salmiakki-325704.netlify.app/?login='+encodeURIComponent(location.origin+location.pathname);">
-                        <div class="form-group">
-                            <label>User ID</label>
-                            <input type="text" class="input-field" placeholder="Enter e-mail or mobile number" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Password</label>
-                            <div class="password-wrap">
-                                <input type="password" class="input-field" placeholder="Enter password" required>
-                                <button type="button" class="toggle-pw"><i class="fas fa-eye"></i></button>
-                            </div>
-                        </div>
-
-                        <div class="form-options">
-                            <label class="remember-me">
-                                <input type="checkbox"> Remember me
-                            </label>
-                            <a href="#" class="forgot-link">Forgot password?</a>
-                        </div>
-
-                        <div class="captcha-header">
-                            <label>Captcha</label>
-                            <span class="captcha-hint">Captcha is case sensitive</span>
-                        </div>
-                        <div class="captcha-row">
-                            <div class="captcha-box">X7K9P</div>
-                            <div class="captcha-input-wrap">
-                                <input type="text" class="input-field" placeholder="Enter Captcha" required>
-                                <button type="button" class="refresh-captcha"><i class="fas fa-sync-alt"></i></button>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn-submit">Sign In</button>
-                    </form>
+                    <form>
+<fieldset style="border:0;padding:0;margin:0">
+<label class="form-group">Registered email<input name="email" class="input-field" type="email" autocomplete="username" required></label>
+<label class="form-group">Password<input name="password" class="input-field" type="password" autocomplete="current-password" required></label>
+</fieldset>
+<div class="code-step" hidden>
+<label>Email verification code<input class="input-field" name="otp" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" disabled required></label>
+<a href="./login.html">Start again or request another code</a>
+</div>
+<p role="status" style="margin:16px 0"></p>
+<button type="submit" class="btn-submit">Send email code</button>
+</form>
                     
                     <button type="button" class="btn-alt" onclick="document.getElementById('registration').showModal()">New citizen? Create an account</button>
                     <button class="btn-alt" onclick="alert('DigiLocker integration would open here.')">
@@ -798,6 +775,6 @@
 <button type="button" class="btn-alt" onclick="this.closest('dialog').close()">Back to sign in</button>
 </form>
 </dialog>
-<script src="./signup.js"></script>
+<script src="./citizen.js"></script><script src="./signup.js"></script>
 </body>
 </html>
