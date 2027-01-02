@@ -43,7 +43,7 @@ citizen.onsubmit = async event => {
     citizen.otp.disabled=false;
     citizen.querySelector('.code-step').hidden=false;
     feedback.textContent='Check your registered email. The code expires in 5 minutes.';
-    submitLogin.textContent='Verify and sign in';
+    submitLogin.textContent='Verify code and continue to passkey';
     citizen.otp.focus();
   } catch { feedback.textContent='Connection interrupted. Please try again.'; }
   finally { submitLogin.disabled=false; }
